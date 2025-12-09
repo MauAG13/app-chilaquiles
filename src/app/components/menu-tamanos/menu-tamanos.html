@@ -1,0 +1,48 @@
+<div class="container py-5">
+
+    <div class="text-center mb-5 fade-in-up">
+        <h1 class="display-3 fw-bold text-white mb-2 text-shadow-title">NUESTROS TAMAÑOS</h1>
+        <div class="d-inline-block bg-chila-black text-white px-4 py-2 rounded-pill shadow-sm mt-3">
+            <p class="lead mb-0 fw-bold">Elige la caja perfecta para tu hambre</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-4 mb-5" *ngFor="let item of tamanos; let i = index">
+            <div class="card h-100 shadow-lg border-0 card-hover rounded-4 overflow-hidden"
+                [style.animation-delay]="i * 0.2 + 's'">
+
+                <div
+                    class="card-img-wrapper bg-light d-flex align-items-center justify-content-center position-relative">
+                    <div class="overlay-hover"></div>
+                    <img [src]="item.imagen" class="img-fluid img-zoom p-4" [alt]="item.nombre"
+                        style="max-height: 280px; object-fit: contain;">
+                </div>
+
+                <div class="card-body text-center d-flex flex-column p-4 bg-white">
+                    <h3 class="card-title fw-bold text-uppercase mb-3">{{ item.nombre }}</h3>
+                    <p class="card-text text-muted flex-grow-1 px-2 border-top pt-3">{{ item.descripcion }}</p>
+
+                    <div class="price-tag my-3 mx-auto">
+                        <span class="fs-2 fw-bold text-white">
+                            {{ item.precio_base | currency:'MXN':'symbol-narrow':'1.0-0' }}
+                        </span>
+                    </div>
+
+                    <a routerLink="/pedir" class="btn btn-chila btn-lg rounded-pill w-100 mt-2 shadow">
+                        <i class="bi bi-cart-plus-fill me-2"></i> ¡La quiero!
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="tamanos.length === 0" class="text-center py-5">
+            <div class="spinner-border text-white" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+            <p class="mt-3 fw-bold text-white fs-5">Preparando el menú...</p>
+        </div>
+
+    </div>
+</div>

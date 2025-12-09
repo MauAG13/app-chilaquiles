@@ -1,0 +1,66 @@
+/* Navbar Background with Opacity */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    /* 80% opacity */
+    backdrop-filter: blur(10px);
+    /* Glassmorphism effect */
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Brand/Logo Size */
+.navbar-brand {
+    font-size: 1.8rem;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+/* Nav Link Styles */
+.nav-link {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 10px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Underline effect for links */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-mustard);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--color-mustard) !important;
+}
+
+/* Admin Button Styling */
+.btn-outline-light {
+    border-width: 2px;
+    font-size: 1.1rem;
+    padding: 10px 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--color-mustard) !important;
+    border-color: var(--color-mustard) !important;
+    color: #000 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(237, 203, 52, 0.4);
+}

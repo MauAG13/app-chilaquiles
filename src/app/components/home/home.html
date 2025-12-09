@@ -1,0 +1,88 @@
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+            aria-current="true"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+            <div class="overlay"></div>
+            <img src="Fondo1.jpg" class="d-block w-100 hero-img" alt="Chilaquiles Cremosos">
+
+            <div class="carousel-caption d-none d-md-block text-start">
+                <h1 class="display-3 fw-bold text-chila-mustard">¡Despierta con Sabor!</h1>
+                <p class="fs-4 text-white">Los mejores chilaquiles de la zona, directo a tu puerta.</p>
+                <div class="mt-4">
+                    <a routerLink="/pedir" class="btn btn-chila btn-lg me-3 px-5 rounded-pill">¡Pedir Ahora!</a>
+                    <a routerLink="/tamanos" class="btn btn-outline-light btn-lg px-5 rounded-pill">Ver Tamaños</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <div class="overlay"></div>
+            <img src="Fondo 2.jpg" class="d-block w-100 hero-img" alt="Cazuela de Chilaquiles">
+
+            <div class="carousel-caption d-none d-md-block text-start">
+                <h1 class="display-3 fw-bold text-chila-mustard">Salsa Casera</h1>
+                <p class="fs-4 text-white">Preparados con nuestra receta secreta de salsa roja y totopos crujientes.</p>
+                <div class="mt-4">
+                    <a routerLink="/tamanos" class="btn btn-chila btn-lg px-5 rounded-pill">Conocer Menú</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <div class="overlay"></div>
+            <img src="Fondo 3.jpg" class="d-block w-100 hero-img" alt="Disfrutando Chilaquiles">
+
+            <div class="carousel-caption d-none d-md-block text-start">
+                <h1 class="display-3 fw-bold text-chila-mustard">Armados a tu Gusto</h1>
+                <p class="fs-4 text-white">Elige tu tamaño, tu proteína y todos los extras que se te antojen.</p>
+                <div class="mt-4">
+                    <a routerLink="/pedir" class="btn btn-chila btn-lg px-5 rounded-pill">Armar mi Caja</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+    </button>
+</div>
+
+<div class="container my-5 text-center">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="p-4 border rounded shadow-sm bg-white h-100">
+                <i class="bi bi-clock-history fs-1 text-chila-orange"></i>
+                <h3 class="mt-3">Horario</h3>
+                <p class="text-muted fs-5">Sábados y Domingos<br>8:00 AM - 1:00 PM</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 border rounded shadow-sm bg-white h-100">
+                <i class="bi bi-geo-alt fs-1 text-chila-orange"></i>
+                <h3 class="mt-3">Ubicación</h3>
+                <p class="text-muted fs-5">Reparto exclusivo en<br>Fracc. Katania</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 border rounded shadow-sm bg-white h-100">
+                <i class="bi bi-box-seam fs-1 text-chila-orange"></i>
+                <h3 class="mt-3">Delivery</h3>
+                <p class="text-muted fs-5">Llegan calientitos<br>hasta la puerta de tu casa.</p>
+            </div>
+        </div>
+    </div>
+</div>

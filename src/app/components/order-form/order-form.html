@@ -1,0 +1,145 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card shadow-lg border-0 overflow-hidden">
+                <div class="card-header bg-chila-black text-white p-4 text-center">
+                    <h2 class="fw-bold mb-0 text-chila-mustard">Realizar Pedido</h2>
+                    <p class="mb-0 small">Arma tu caja y recíbela en minutos</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-light">
+                    <form (ngSubmit)="enviarPedido()">
+
+                        <div class="row g-5">
+
+                            <div class="col-md-6">
+                                <h4 class="text-chila-orange fw-bold mb-4 border-bottom pb-2">1. Tu Antojo</h4>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Tamaño de la Caja *</label>
+                                    <select class="form-select form-select-lg" [(ngModel)]="pedido.id_tamano"
+                                        (change)="calcularTotal()" name="tamano" required>
+                                        <option [ngValue]="null" disabled>Selecciona un tamaño...</option>
+                                        <option *ngFor="let t of tamanos" [value]="t.id_tamano">
+                                            {{ t.nombre }} - ${{ t.precio_base }}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Proteína Base</label>
+                                    <div class="d-flex gap-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="proteina" id="huevos"
+                                                value="Huevo" [(ngModel)]="pedido.proteina">
+                                            <label class="form-check-label" for="huevos">Huevo</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="proteina" id="pollo"
+                                                value="Pollo" [(ngModel)]="pedido.proteina">
+                                            <label class="form-check-label" for="pollo">Pollo Desmenuzado</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Complementos y Extras</label>
+                                    <div class="card p-3 border-0 shadow-sm">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="cebolla" name="cebolla"
+                                                [(ngModel)]="extras.cebolla">
+                                            <label class="form-check-label" for="cebolla">Cebolla</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="crema" name="crema"
+                                                [(ngModel)]="extras.crema">
+                                            <label class="form-check-label" for="crema">Crema</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="queso" name="queso"
+                                                [(ngModel)]="extras.queso">
+                                            <label class="form-check-label" for="queso">Queso Cotija</label>
+                                        </div>
+                                        <hr>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="aguacate"
+                                                name="aguacate" [(ngModel)]="extras.aguacate"
+                                                (change)="calcularTotal()">
+                                            <label class="form-check-label fw-bold text-chila-orange" for="aguacate">
+                                                + Aguacate ($15)
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="extraPollo"
+                                                name="extraPollo" [(ngModel)]="extras.pollo_extra"
+                                                (change)="calcularTotal()">
+                                            <label class="form-check-label fw-bold text-chila-orange" for="extraPollo">
+                                                + Extra Proteína ($25)
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">¿Alguna instrucción especial?</label>
+                                    <textarea class="form-control" rows="2" name="comentarios"
+                                        [(ngModel)]="pedido.comentarios"
+                                        placeholder="Ej. Salsa aparte, servilletas extra..."></textarea>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6 d-flex flex-column">
+                                <h4 class="text-chila-orange fw-bold mb-4 border-bottom pb-2">2. Tus Datos</h4>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Teléfono *</label>
+                                    <input type="tel" class="form-control" name="telefono" [(ngModel)]="pedido.telefono"
+                                        placeholder="10 dígitos" required>
+                                    <div class="form-text">Usaremos tu número para identificar tus pedidos.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre Completo *</label>
+                                    <input type="text" class="form-control" name="nombre" [(ngModel)]="pedido.nombre"
+                                        required>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-8 mb-3">
+                                        <label class="form-label">Calle *</label>
+                                        <input type="text" class="form-control" name="calle" [(ngModel)]="pedido.calle"
+                                            required>
+                                    </div>
+                                    <div class="col-4 mb-3">
+                                        <label class="form-label">Número *</label>
+                                        <input type="text" class="form-control" name="numero"
+                                            [(ngModel)]="pedido.numero" required>
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto pt-4">
+                                    <div class="bg-white p-4 rounded border shadow-sm text-center">
+                                        <p class="text-muted mb-1">Total a Pagar</p>
+                                        <h1 class="display-4 fw-bold text-chila-black">
+                                            ${{ pedido.monto_total }}
+                                        </h1>
+
+                                        <button type="submit" class="btn btn-chila w-100 btn-lg rounded-pill mt-3"
+                                            [disabled]="!pedido.id_tamano || !pedido.telefono">
+                                            <i class="bi bi-bicycle"></i> Confirmar Pedido
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

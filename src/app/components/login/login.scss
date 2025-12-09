@@ -1,0 +1,51 @@
+.login-container {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.parallax {
+    background-image: url('/Fondo 2.jpg');
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    font-size: 2.3rem;
+    white-space: nowrap;
+
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 500px) {
+    .parallax {
+        font-size: 1.5rem;
+    }
+}
+
+.input-group-text {
+    background-color: #fff;
+    border-right: none;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #ced4da;
+    border-bottom: 2px solid var(--color-orange);
+}

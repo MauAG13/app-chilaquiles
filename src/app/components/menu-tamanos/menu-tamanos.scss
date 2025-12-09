@@ -1,0 +1,67 @@
+.text-shadow-title {
+    text-shadow: 2px 4px 6px rgba(0, 0, 0, 0.4);
+    letter-spacing: 2px;
+}
+
+.card-hover {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: transparent;
+}
+
+.card-hover:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3) !important;
+    z-index: 10;
+}
+
+.card-img-wrapper {
+    height: 300px;
+    background: radial-gradient(circle at center, #ffffff 0%, #f8f9fa 100%);
+    overflow: hidden;
+}
+
+.img-zoom {
+    transition: transform 0.5s ease;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+}
+
+.card-hover:hover .img-zoom {
+    transform: scale(1.15) rotate(2deg);
+}
+
+.price-tag {
+    background-color: var(--color-orange);
+    padding: 10px 30px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(209, 131, 36, 0.4);
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.card-hover:hover .price-tag {
+    transform: rotate(0deg) scale(1.1);
+    background-color: var(--color-mustard);
+    color: #000 !important;
+}
+
+.card-hover:hover .price-tag span {
+    color: #000 !important;
+}
+
+/* Animations */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

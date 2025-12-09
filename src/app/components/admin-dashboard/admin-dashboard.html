@@ -1,0 +1,145 @@
+<div class="container-fluid bg-light min-vh-100 p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-chila-orange">Panel de Administración</h2>
+            <p class="text-muted">Gestión de Pedidos, Clientes y Ventas</p>
+        </div>
+        <button (click)="cerrarSesion()" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-box-arrow-right"></i> Salir
+        </button>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="btn-group w-100 shadow-sm" role="group">
+                <button type="button" class="btn" [class.btn-chila]="seccionActiva === 'pedidos'"
+                    [class.btn-white]="seccionActiva !== 'pedidos'" (click)="seccionActiva = 'pedidos'">
+                    <i class="bi bi-list-check"></i> Pedidos Activos
+                </button>
+                <button type="button" class="btn" [class.btn-chila]="seccionActiva === 'ventas'"
+                    [class.btn-white]="seccionActiva !== 'ventas'" (click)="seccionActiva = 'ventas'">
+                    <i class="bi bi-cash-coin"></i> Historial Ventas
+                </button>
+                <button type="button" class="btn" [class.btn-chila]="seccionActiva === 'clientes'"
+                    [class.btn-white]="seccionActiva !== 'clientes'" (click)="seccionActiva = 'clientes'">
+                    <i class="bi bi-people-fill"></i> Clientes
+                </button>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="input-group shadow-sm">
+                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                <input type="text" class="form-control border-start-0" placeholder="Buscar por ID, Nombre o Teléfono..."
+                    [(ngModel)]="terminoBusqueda">
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="seccionActiva === 'pedidos'" class="card shadow border-0">
+        <div class="card-body table-responsive">
+            <h5 class="fw-bold mb-3">Pedidos Recientes</h5>
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#ID</th>
+                        <th>Cliente</th>
+                        <th>Detalle</th>
+                        <th>Total</th>
+                        <th>Estatus</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let p of pedidosFiltrados" [class.table-success]="p.estatus === 'completado'">
+                        <td class="fw-bold">{{ p.id_pedido }}</td>
+                        <td>
+                            {{ p.nombre_completo }}<br>
+                            <small class="text-muted">{{ p.telefono }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">{{ p.tamano }}</span>
+                            <small class="d-block text-muted mt-1">{{ p.extras }}</small>
+                            <small *ngIf="p.comentarios" class="text-danger fst-italic">"{{ p.comentarios }}"</small>
+                        </td>
+                        <td class="fw-bold text-success">${{ p.monto_total }}</td>
+                        <td>
+                            <span class="badge" [class.bg-warning]="p.estatus === 'pendiente'"
+                                [class.bg-success]="p.estatus === 'completado'">
+                                {{ p.estatus | uppercase }}
+                            </span>
+                        </td>
+                        <td>
+                            <button *ngIf="p.estatus === 'pendiente'" (click)="marcarCompletado(p)"
+                                class="btn btn-sm btn-success me-2" title="Marcar Entregado">
+                                <i class="bi bi-check-lg"></i>
+                            </button>
+                            <button (click)="eliminarPedido(p.id_pedido)" class="btn btn-sm btn-outline-danger"
+                                title="Eliminar">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div *ngIf="seccionActiva === 'ventas'" class="card shadow border-0">
+        <div class="card-body table-responsive">
+            <h5 class="fw-bold mb-3 text-success">Reporte de Ventas Completadas</h5>
+            <table class="table table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#Venta (ID Pedido)</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Monto Cobrado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let v of ventas">
+                        <td>{{ v.id_pedido }}</td>
+                        <td>{{ v.fecha_pedido | date:'medium' }}</td>
+                        <td>{{ v.nombre_completo }}</td>
+                        <td class="fw-bold">${{ v.monto_total }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="alert alert-success mt-3 text-end fw-bold">
+                Total de Ventas: ${{ totalVentas }}
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="seccionActiva === 'clientes'" class="card shadow border-0">
+        <div class="card-body table-responsive">
+            <h5 class="fw-bold mb-3">Directorio de Clientes</h5>
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let c of clientesFiltrados">
+                        <td>{{ c.id_cliente }}</td>
+                        <td class="fw-bold">{{ c.nombre_completo }}</td>
+                        <td>{{ c.telefono }}</td>
+                        <td>{{ c.calle }} #{{ c.numero_casa }}</td>
+                        <td>
+                            <button (click)="eliminarCliente(c.id_cliente)" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i> Borrar
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
